@@ -17,12 +17,10 @@ for /r "%CD%\SVG" %%F in (*.svg) do (
   if not exist "tmp" mkdir "tmp"
 
   if defined should_build (
-    magick -background none -density 96 "%%F" "tmp\%%~nF-256.png"
-    magick -background none -density 18 "%%F" "tmp\%%~nF-48.png"
-    magick -background none -density 12 "%%F" "tmp\%%~nF-32.png"
-    magick -background none -density 9 "%%F" "tmp\%%~nF-24.png"
-    magick -background none -density 6 "%%F" "tmp\%%~nF-16.png"
-
+    for %%S in (256 48 32 24 16) do (
+      set /a density = %%S * 96 / 256
+      magick -background none -density !density! "%%F" "tmp\%%~nF-%%S.png"
+    )
     magick "tmp\%%~nF-256.png" "tmp\%%~nF-48.png" "tmp\%%~nF-32.png" "tmp\%%~nF-24.png" "tmp\%%~nF-16.png" "!ico!"
 
     echo Created !ico!
