@@ -16,7 +16,7 @@ for /r "%CD%\SVG" %%F in (*.svg) do (
   if not defined should_build for %%D in ("!ico!") do if "%%~tF" GTR "%%~tD" set "should_build=1"
 
   if defined should_build (
-    magick -background none -density 300 "%%F" -define icon:auto-resize=256,48,32,24,16 "!ico!"
+    magick -background none -density 96 "%%F" -define icon:auto-resize=256,48,32,24,16 "!ico!"
     echo Created !ico!
   )
 )
@@ -25,7 +25,7 @@ node "%~dp0demo\update-files-map.js"
 git add *.svg *.ico demo\files.js
 
 echo(
-set /p MSG=Commit message: 
+set /p MSG=Commit message:
 git commit -m "%MSG%"
 
 echo(
