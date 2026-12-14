@@ -189,6 +189,7 @@ const filesMap = {
       "treesize",
       "visual-studio",
       "visual-studio-code",
+      "whatsapp",
       "windows_11",
       "windows_8",
       "windows-media-player",
@@ -225,6 +226,7 @@ const filesMap = {
       "visual-studio",
       "visual-studio-code",
       "visual-studio-code_alt",
+      "whatsapp",
       "xpadder"
     ]
   }
